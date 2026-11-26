@@ -1,6 +1,6 @@
 ---
 name: tlc-hunter-bootstrap
-version: 1
+version: 2
 updated: 2026-11-26
 owner: TLC Post (Javis)
 ---
@@ -60,6 +60,12 @@ Task prompt template:
 
 TikTok stays off. Report each run's one-line summary per platform back to the owner's chat.
 
+Checked against Muse account 1 on 2026-11-26 20:49: the 4 names and schedules above match its live
+tasks, all Active. Account 1 is a legacy exception: its task prompts are long (written before this
+file) and `tlc-reddit-hourly-hunt` does not read the repo at all. Its procedure was copied into
+`platforms/reddit.md` v2 the same day, so nothing is lost if account 1 dies. Its paused task
+`tlc-dashboard-write-hourly` and the briefings are out of scope and must not be recreated.
+
 ## Tool mapping (what each platform needs)
 
 | Platform | Needs a login | Muse | Any other AI |
@@ -78,6 +84,10 @@ A platform you cannot reach is skipped and named in the run report. Never invent
   The first run on a new account just records fresh notes; detection resumes on the second run.
 - `cadence_min` timestamps per source: the first run checks every source once.
 - Duplicates from re-sending are harmless: the gateway ignores links it already has.
+- Muse account 1 helper scripts in its own workspace (`custom.tlc-ingest/bin/client.py`,
+  `news-hunt/get_hunt_sources.py`, the Composio helper). A new hunter calls the gateway directly over
+  HTTP (`GET /hunt-sources`, `POST /`) with the header above; no helper is required.
+- `hunt-log.jsonl`, which only feeds the Muse briefings (out of scope).
 
 ## Verify after the first run
 
