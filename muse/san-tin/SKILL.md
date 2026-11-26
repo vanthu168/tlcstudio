@@ -1,7 +1,7 @@
 ---
 name: tlc-news-hunt
-version: 6.2
-updated: 2026-11-14
+version: 6.3
+updated: 2026-11-26
 owner: TLC Post (Javis)
 ---
 
@@ -27,11 +27,14 @@ Pull this folder at the start of EVERY run. If this file changed, follow the new
 5. **No personal data of private people.** Cast members are public figures. Do not send
    names, handles or photos of ordinary commenters. Top comments: text and score only.
 6. **The gateway key is secret.** It lives in your private settings, never in this repo,
-   never in any message, file or post.
+   never in any message, file or post. Each hunter account has its own key (gateway v22).
+7. **Never edit a scheduled task in place.** A task prompt is only the one line in
+   `muse/BOOTSTRAP.md`. To change how you hunt, change this repo (or ask the owner to).
+   This keeps the work portable: if your account is lost, a new hunter rebuilds from the repo.
 
 ## Run loop
 
-1. `GET {GATEWAY}/hunt-sources` with header `x-ingest-key: <MUSE KEY>`. This returns the
+1. `GET {GATEWAY}/hunt-sources` with header `x-ingest-key: <YOUR KEY>`. This returns the
    enabled sources, each with `kind`, `value`, `show`, `tier`, `min_score`, `match_regex`,
    `cadence_min`. Hunt ONLY these. Respect `cadence_min` (skip a source you checked more
    recently than that).
