@@ -39,6 +39,7 @@ post by its permalink works. So find the post links first, then read each one:
    - `url`: the post permalink. Accepted shapes, best first:
      `https://www.facebook.com/<value>/posts/<id>`, `.../<value>/videos/<id>`,
      `https://www.facebook.com/permalink.php?story_fbid=<id>&id=<page id>`.
+     `https://www.facebook.com/reel/<id>` is also accepted (tested 15/11/2026).
      Never send `/share/...` short links, `l.facebook.com` redirects, or the page home.
      Drop tracking parameters (`__cft__`, `__tn__`).
    - `title`: first line of the post (max 500), `body`: full post text (max 3000)
@@ -64,6 +65,13 @@ Only groups that appear in `/hunt-sources` AND that your account can already rea
 2. Send ONLY posts with **30 comments or more**, at most 5 per group per run, highest comments
    first. The gateway keeps the first 3 posts with 30+ comments per group per day (Vietnam time)
    and marks the rest ignored, so the order you send matters.
+   The CLI group feed (newest first, limit 20, 24 h minimum timestamp) can still return older
+   posts: filter again by post time. Skip posts with no text, posts that only point at a picture
+   and say nothing on their own, and posts repeating one already sent this run (also from another
+   group): keep the copy with more engagement.
+   `engagement`: reactions, `comments`: comment count. `show` comes from each post's content: in
+   general 90 Day groups do not default to "90 Day Fiancé"; Sister Wives and 1000-Lb Sisters
+   groups use the group's show.
 3. One item per post: `source_type: facebook`, `signal_type: post`,
    `publisher: "@<value>"`, `url: https://www.facebook.com/groups/<value>/posts/<id>`.
 4. **Images (required when the post has them).** In group posts the image is what drives the
@@ -78,7 +86,9 @@ Only groups that appear in `/hunt-sources` AND that your account can already rea
      their home), screenshots of comments or messages that show a private person's name or
      avatar, the poster's profile picture. If you are not sure who is in the picture, leave the
      image out and still send the post.
-   - Video posts: send the video thumbnail as the one image.
+   - Video posts: send the video thumbnail as the one image. No thumbnail link obtainable: send
+     the post without an image and say so in the run report.
+   - If a login dialog covers the permalink in the browser, close it; do not sign in to anything new.
 5. `top_comments`: 3 to 5 comments with the most reactions, `{body, score}` only, NO names,
    NO tags of people (remove `@name`). Skip comments that are only a name tag or an emoji.
 6. Privacy: group posters are private people. Do NOT send their names or profile links.

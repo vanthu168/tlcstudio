@@ -1,7 +1,7 @@
 ---
 name: tlc-news-hunt
-version: 6.3
-updated: 2026-11-26
+version: 6.4
+updated: 2026-11-29
 owner: TLC Post (Javis)
 ---
 
@@ -37,7 +37,7 @@ Pull this folder at the start of EVERY run. If this file changed, follow the new
 1. `GET {GATEWAY}/hunt-sources` with header `x-ingest-key: <YOUR KEY>`. This returns the
    enabled sources, each with `kind`, `value`, `show`, `tier`, `min_score`, `match_regex`,
    `cadence_min`. Hunt ONLY these. Respect `cadence_min` (skip a source you checked more
-   recently than that).
+   recently than that). If rows carry an `agent` field, use only rows with `agent=muse` (the hunter role).
 2. `GET {GATEWAY}/shows` for the shows to hunt this run. Each show has `name` (send this
    exact text in `show`), `aliases` (other names and spin-offs that belong to it),
    `hashtags` (without #) and `mode` (`live` or `draft`; hunt both the same way).
@@ -50,7 +50,8 @@ Pull this folder at the start of EVERY run. If this file changed, follow the new
 4. Build items per `contract.json`. Send in batches of at most 100:
    `POST {GATEWAY}` with body `{"items":[...]}`.
 5. Read the response. `rejected` lists items the gateway refused and why. Fix the field
-   and resend only those. Do not resend accepted items.
+   and resend only those. Do not resend accepted items. If `remaining_today` is 0, stop sending.
+   Never send `hot`, `author` or `username` on any platform.
 6. Duplicates are fine: the gateway ignores a link it already has but still updates
    score, comments and body. Re-sending a hot Reddit post with fresh numbers is useful.
 

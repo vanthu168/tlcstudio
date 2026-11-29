@@ -73,7 +73,7 @@ Judge from title, flair and body.
   "I am a bot"), NO usernames anywhere. No comments: `[]`.
 - `claim_nature`: usually `reaction`, `rumor` or `opinion`; `fact` only for a screenshot of a cast
   member's own post (then also send that original post if reachable).
-- Never send `hot`, `author`, `username` or any user info.
+- Never send `hot`, `engagement`, `author`, `username` or any user info.
 
 Max 100 items per POST; split if more. No posts found: do not POST an empty list.
 

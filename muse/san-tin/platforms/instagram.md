@@ -42,5 +42,7 @@ gateway uses these two fields to grade the item as official_cast (A). Missing th
 
 - Get `media_urls` by opening each post or reel page itself, not from the profile grid
   thumbnails. For a carousel, take every image in order.
+- Never use the profile picture (`profile_picture_url`) as media. Always try to get the post media
+  before sending.
 - Stories: send text only, no image (story image links expire within hours).
 - The gateway copies images to temporary storage, so a valid direct image URL is enough.

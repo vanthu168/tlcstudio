@@ -23,6 +23,8 @@ Sources: `kind = news_site` (value = domain) and `kind = rss`. Tier is press_1 o
    - `claim_nature`: `claim` when attributed ("a source says", "X told People"),
      `fact` when it embeds the cast member's own post, `legal` when citing court records,
      `rumor` for "fans think", `opinion` for reviews/recaps
+   - `score`, `comments`, `top_comments` only when the article page really shows them (usually
+     omit); never send `engagement` for news
    - `evidence.permalink`: the article URL; if it embeds a social post, add `raw.embedded_urls`.
 
 ## Wide search (every news run, after the listed sites)

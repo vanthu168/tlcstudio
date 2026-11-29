@@ -1,7 +1,7 @@
 ---
 name: tlc-hunter-bootstrap
-version: 2
-updated: 2026-11-26
+version: 3
+updated: 2026-11-29
 owner: TLC Post (Javis)
 ---
 
@@ -24,7 +24,8 @@ Giả định xấu nhất: cả tài khoản Meta của Muse cũ bị khoá, n�
 2. Nhắn Javis: "cấp khoá ingest cho <tên>" (vd `muse_acc2`). Javis tạo khoá mới, lưu băm vào bảng
    `ingest_executors`, thu hồi khoá cũ, rồi đưa khoá cho bạn. Bạn tự dán khoá vào phần cài đặt riêng
    (secret) của bên săn mới. Khoá KHÔNG được nằm trong repo hay trong tin nhắn công khai.
-3. Nối tài khoản đọc (chỉ đọc, KHÔNG dùng tài khoản chính của bạn, KHÔNG chung Accounts Center với Muse cũ):
+3. Nối tài khoản đọc (chỉ đọc, KHÔNG dùng tài khoản chính của bạn, KHÔNG chung Accounts Center với Muse cũ).
+   Instagram đang tắt từ 26/11 nên bỏ qua phần IG:
    - Reddit: Composio Reddit (chỉ đọc). Nếu không có Composio thì bên săn đọc Reddit công khai.
    - Instagram: một IG phụ trống, chỉ để xem bài cast.
    - Facebook: một Facebook phụ. Page và nhóm công khai đọc được không cần vào nhóm.
@@ -55,16 +56,21 @@ Task prompt template:
 |---|---|---|
 | `tlc-reddit-hourly-hunt` | subreddit | every hour at :31 |
 | `tlc-news-hunt` | news_site, rss, youtube (each channel only when its `cadence_min` is due) | every hour at :45 |
-| `tlc-social-hunt` | instagram | every 3 hours at :15 |
+| `tlc-social-hunt` | instagram | OFF: do not create (account 1: every 3 hours at :15, paused) |
 | `tlc-facebook-hunt` | facebook_page, facebook_group | every 3 hours at :05 |
 
-TikTok stays off. Report each run's one-line summary per platform back to the owner's chat.
+TikTok stays off. Instagram is off too (owner, 2026-11-26: all instagram sources disabled), so a new
+hunter creates only the 3 other tasks and needs no Instagram login. Report each run's one-line summary per platform back to the owner's chat.
 
-Checked against Muse account 1 on 2026-11-26 20:49: the 4 names and schedules above match its live
+Checked against Muse account 1 on 2026-11-26 20:49: the 4 names and schedules above matched its live
 tasks, all Active. Account 1 is a legacy exception: its task prompts are long (written before this
 file) and `tlc-reddit-hourly-hunt` does not read the repo at all. Its procedure was copied into
 `platforms/reddit.md` v2 the same day, so nothing is lost if account 1 dies. Its paused task
 `tlc-dashboard-write-hourly` and the briefings are out of scope and must not be recreated.
+
+Checked again on 2026-11-29: names and schedules match; Reddit, news and Facebook are Active,
+`tlc-social-hunt` is Paused (expected, Instagram off). Rules found only in the live prompts were
+copied into `san-tin/` (SKILL v6.4).
 
 ## Tool mapping (what each platform needs)
 
@@ -98,7 +104,7 @@ A platform you cannot reach is skipped and named in the run report. Never invent
 
 ## Startup command (paste into the new hunter, one message)
 
-> You are the TLC news hunter. Clone https://github.com/vanthu168/tlcstudio, read `muse/BOOTSTRAP.md` and `muse/san-tin/SKILL.md`. Create the 4 scheduled tasks exactly as in the "Tasks to create" table, each with the one-line task prompt. The gateway key is in your private settings: never write it anywhere else. Then run each task once now, read only, and reply with one line per platform: sources checked, items sent, inserted, duplicates, rejected, and any platform you could not reach and why. Hard rules: never post, comment, react, follow, join, message, buy or change any account setting; if any site asks for a verification code, stop that platform and tell me.
+> You are the TLC news hunter. Clone https://github.com/vanthu168/tlcstudio, read `muse/BOOTSTRAP.md` and `muse/san-tin/SKILL.md`. Create the scheduled tasks exactly as in the "Tasks to create" table (skip rows marked OFF), each with the one-line task prompt. The gateway key is in your private settings: never write it anywhere else. Then run each task once now, read only, and reply with one line per platform: sources checked, items sent, inserted, duplicates, rejected, and any platform you could not reach and why. Hard rules: never post, comment, react, follow, join, message, buy or change any account setting; if any site asks for a verification code, stop that platform and tell me.
 
 ## Keeping this file true
 
